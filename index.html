@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perfect Match Matrimony</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fff7f7;
+    color: #333;
+}
+
+header {
+    background: #a00045;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(
+        rgba(80,0,30,.65),
+        rgba(80,0,30,.65)
+    ),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1400")
+    center/cover;
+
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffb703;
+    color: #333;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+section {
+    padding: 45px 7%;
+}
+
+.title {
+    text-align: center;
+    color: #a00045;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+/* Registration Form */
+
+.form-box {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #ddd;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #a00045;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Search */
+
+.search-box {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.search-box input,
+.search-box select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Profile Cards */
+
+.profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #ddd;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: #a00045;
+    margin: 15px 0;
+}
+
+.card p {
+    margin: 7px;
+    font-size: 14px;
+}
+
+.card button {
+    background: #a00045;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+footer {
+    background: #70002f;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+footer a {
+    color: #ffcf70;
+}
+
+@media(max-width:600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>❤️ Perfect Match</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#register">Register</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+    <h2>Find Your Perfect Life Partner</h2>
+
+    <p>
+        Welcome to Perfect Match Matrimony.
+        Find your ideal life partner with us.
+    </p>
+
+    <a href="#register" class="btn">Register Now</a>
+
+</div>
+
+<!-- REGISTRATION -->
+
+<section id="register">
+
+<h2 class="title">Create Your Matrimonial Profile</h2>
+
+<div class="form-box">
+
+<form id="profileForm">
+
+<div class="form-grid">
+
+    <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="name"
+        placeholder="Enter your full name" required>
+    </div>
+
+    <div class="form-group">
+        <label>Gender *</label>
+
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male / Groom</option>
+            <option value="Female">Female / Bride</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Date of Birth *</label>
+        <input type="date" id="dob" required>
+    </div>
+
+    <div class="form-group">
+        <label>Age (Automatically Calculated)</label>
+        <input type="number" id="age"
+        placeholder="Your age" readonly>
+    </div>
+
+    <div class="form-group">
+        <label>Qualification *</label>
+
+        <select id="qualification" required>
+            <option value="">Select Qualification</option>
+            <option>10th Pass</option>
+            <option>12th Pass</option>
+            <option>Diploma</option>
+            <option>Graduate</option>
+            <option>Post Graduate</option>
+            <option>Engineering</option>
+            <option>Medical</option>
+            <option>PhD</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Occupation</label>
+        <input type="text" id="occupation"
+        placeholder="Job / Business">
+    </div>
+
+    <div class="form-group">
+        <label>Mobile Number *</label>
+        <input type="tel" id="phone"
+        placeholder="Enter 10 digit mobile number"
+        pattern="[0-9]{10}" maxlength="10" required>
+    </div>
+
+    <div class="form-group">
+        <label>City *</label>
+        <input type="text" id="city"
+        placeholder="Enter your city" required>
+    </div>
+
+    <div class="form-group">
+        <label>Height</label>
+        <input type="text" id="height"
+        placeholder="Example: 5 feet 6 inches">
+    </div>
+
+    <div class="form-group">
+        <label>Religion</label>
+        <input type="text" id="religion"
+        placeholder="Enter religion">
+    </div>
+
+    <div class="form-group">
+        <label>Marital Status</label>
+
+        <select id="marital">
+            <option>Never Married</option>
+            <option>Divorced</option>
+            <option>Widowed</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Profile Photo *</label>
+        <input type="file" id="photo"
+        accept="image/jpeg,image/png,image/webp" required>
+    </div>
+
+</div>
+
+<button type="submit" class="submit-btn">
+    Submit Registration
+</button>
+
+</form>
+
+<p id="message" style="text-align:center;color:green;margin-top:15px;"></p>
+
+</div>
+
+</section>
+
+<!-- SEARCH PROFILES -->
+
+<section>
+
+<h2 class="title">Search Your Life Partner</h2>
+
+<div class="search-box">
+
+    <input type="text" id="searchName"
+    placeholder="Search by name">
+
+    <select id="searchGender">
+        <option value="">All Profiles</option>
+        <option value="Male">Groom</option>
+        <option value="Female">Bride</option>
+    </select>
+
+    <input type="text" id="searchCity"
+    placeholder="Search by city">
+
+    <button class="btn" onclick="searchProfiles()">
+        Search
+    </button>
+
+</div>
+
+</section>
+
+<!-- PROFILES -->
+
+<section id="profiles">
+
+<h2 class="title">Featured Matrimonial Profiles</h2>
+
+<div class="profiles" id="profileList"></div>
+
+</section>
+
+<!-- CONTACT -->
+
+<footer id="contact">
+
+    <h2>Perfect Match Matrimony</h2>
+
+    <p>Find Your Perfect Life Partner</p>
+
+    <p>Contact Number: +91 90000 00000</p>
+
+    <p>Email: info@example.com</p>
+
+    <p>
+        © 2026 Perfect Match Matrimony.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+// DEMO PROFILES
+
+let profiles = [
+{
+    name: "Rahul Sharma",
+    gender: "Male",
+    age: 28,
+    dob: "1998-05-12",
+    qualification: "Engineering",
+    occupation: "Software Engineer",
+    city: "Pune",
+    height: "5 feet 9 inches",
+    phone: "9000000001",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500"
+},
+
+{
+    name: "Priya Patel",
+    gender: "Female",
+    age: 25,
+    dob: "2001-03-15",
+    qualification: "Post Graduate",
+    occupation: "Teacher",
+    city: "Mumbai",
+    height: "5 feet 4 inches",
+    phone: "9000000002",
+    photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"
+},
+
+{
+    name: "Amit Verma",
+    gender: "Male",
+    age: 30,
+    dob: "1996-01-10",
+    qualification: "Graduate",
+    occupation: "Business",
+    city: "Nashik",
+    height: "5 feet 8 inches",
+    phone: "9000000003",
+    photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500"
+},
+
+{
+    name: "Sneha Deshmukh",
+    gender: "Female",
+    age: 26,
+    dob: "2000-07-20",
+    qualification: "Graduate",
+    occupation: "Doctor",
+    city: "Pune",
+    height: "5 feet 5 inches",
+    phone: "9000000004",
+    photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500"
+}
+];
+
+// LOAD SAVED PROFILES
+
+const saved = JSON.parse(localStorage.getItem("matrimonyProfiles") || "[]");
+
+profiles = [...profiles, ...saved];
+
+// DISPLAY PROFILES
+
+function displayProfiles(data) {
+
+    const list = document.getElementById("profileList");
+
+    list.innerHTML = "";
+
+    if(data.length === 0) {
+        list.innerHTML = "<p>No profiles found.</p>";
+        return;
+    }
+
+    data.forEach((person) => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = person.photo;
+        img.alt = "Profile photo";
+        img.onerror = function() {
+            this.src = "https://placehold.co/400x400?text=Profile";
+        };
+
+        const heading = document.createElement("h3");
+        heading.textContent = person.name;
+
+        const details = document.createElement("div");
+
+        [
+            "Gender: " + person.gender,
+            "Age: " + person.age,
+            "Date of Birth: " + person.dob,
+            "Qualification: " + person.qualification,
+            "Occupation: " + (person.occupation || "Not provided"),
+            "City: " + person.city,
+            "Height: " + (person.height || "Not provided")
+        ].forEach(text => {
+            const p = document.createElement("p");
+            p.textContent = text;
+            details.appendChild(p);
+        });
+
+        const button = document.createElement("button");
+        button.textContent = "Contact Profile";
+
+        button.onclick = function() {
+            alert("Please contact the website administrator for profile enquiries.");
+        };
+
+        card.append(img, heading, details, button);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+// CALCULATE AGE
+
+const dobInput = document.getElementById("dob");
+
+const today = new Date();
+const adultLimit = new Date(
+    today.getFullYear() - 18,
+    today.getMonth(),
+    today.getDate()
+);
+
+dobInput.max = adultLimit.toISOString().split("T")[0];
+
+dobInput.addEventListener("change", function() {
+
+    const birth = new Date(this.value + "T00:00:00");
+
+    let age = today.getFullYear() - birth.getFullYear();
+
+    const month = today.getMonth() - birth.getMonth();
+
+    if(month < 0 ||
+      (month === 0 && today.getDate() < birth.getDate())) {
+        age--;
+    }
+
+    document.getElementById("age").value =
+        age >= 0 ? age : "";
+
+});
+
+// REGISTRATION
+
+document.getElementById("profileForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const file = document.getElementById("photo").files[0];
+
+    if(!file || file.size > 2 * 1024 * 1024) {
+        alert("Please select a photo smaller than 2 MB.");
+        return;
+    }
+
+    if(!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+
+        const person = {
+
+            name: document.getElementById("name").value,
+            gender: document.getElementById("gender").value,
+            age: Number(document.getElementById("age").value),
+            dob: document.getElementById("dob").value,
+            qualification: document.getElementById("qualification").value,
+            occupation: document.getElementById("occupation").value,
+            phone: document.getElementById("phone").value,
+            city: document.getElementById("city").value,
+            height: document.getElementById("height").value,
+            religion: document.getElementById("religion").value,
+            marital: document.getElementById("marital").value,
+            photo: reader.result
+        };
+
+        profiles.push(person);
+
+        const userProfiles = JSON.parse(
+            localStorage.getItem("matrimonyProfiles") || "[]"
+        );
+
+        userProfiles.push(person);
+
+        try {
+            localStorage.setItem(
+                "matrimonyProfiles",
+                JSON.stringify(userProfiles)
+            );
+        } catch(error) {
+            alert("Browser storage is full. Please use a smaller photo.");
+            profiles.pop();
+            return;
+        }
+
+        displayProfiles(profiles);
+
+        document.getElementById("message").textContent =
+            "Registration successful! Your profile has been added.";
+
+        document.getElementById("profileForm").reset();
+
+        document.getElementById("age").value = "";
+
+        document.getElementById("profiles").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+// SEARCH FUNCTION
+
+function searchProfiles() {
+
+    const name = document.getElementById("searchName")
+    .value.toLowerCase();
+
+    const gender = document.getElementById("searchGender").value;
+
+    const city = document.getElementById("searchCity")
+    .value.toLowerCase();
+
+    const filtered = profiles.filter(person => {
+
+        return person.name.toLowerCase().includes(name) &&
+        (gender === "" || person.gender === gender) &&
+        person.city.toLowerCase().includes(city);
+
+    });
+
+    displayProfiles(filtered);
+
+}
+
+// INITIAL DISPLAY
+
+displayProfiles(profiles);
+
+</script>
+
+</body>
+</html>
